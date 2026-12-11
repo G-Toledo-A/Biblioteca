@@ -1,0 +1,1 @@
+A principio preciso puxar os itens da API, n vou conseguir pega-los para filtrar enquanto n te-los
