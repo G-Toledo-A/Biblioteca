@@ -12,7 +12,10 @@
     <main class="container">
         <!-- Content here -->
         <div class="row">
-            <div class="col">
+
+            <!-- p-5 = espaço de padding 5 de acordo com a configuração da versão do bootstrap -->
+            <div class="col py-5">
+
                 <!-- barra de pesquisa -->
                 <form class="hstack gap-2" role="search">
                     <input class="form-control" type="search" id="barraPesquisa" placeholder="Search" aria-label="Search"/>
@@ -22,11 +25,12 @@
                         </svg>
                     </button>
                 </form>
+
             </div>
         </div>
-        <div class="row" id="prateleira">
-            <!-- cards de livros aparecem aqui -->
-            
+
+        <div class="row row-cols-* row-cols-sm-4 row-cols-md-3" id="prateleira">
+                <!-- cards de livros aparecem aqui -->
         </div>
     </main>
 

@@ -9,11 +9,11 @@ document.addEventListener("DOMContentLoaded",async function(){
     try{
         //usar da função, pegar os dados da api
         //ele manda um parametro básico pois a API n funciona sem parametros de busca
-        let dados = await getLivroData('q=subject=fantasy&sort=random');
+        let dados = await getLivroData('q=subject=history&sort=random');
 
         //para cada dado pego
         //pega um máximo de 12 itens a principio
-        const livros = dados.docs.slice(0,12).map(livro =>
+        const livros = dados.docs.slice(0,12).map(livro => {
 
             //exibe certas informações no terminal
             /*
@@ -23,20 +23,28 @@ document.addEventListener("DOMContentLoaded",async function(){
                 "nome do autor:", livro.author_name, "\n"
             )
             */
+
+            //analisa o tamanho do titulo do livro, se for maior que 25
+            /*continuar código abaixo
+            const titulo = livro.title.length ? livro.title > 25: 
+            */
             
-            `
-            <div class="col">
-                <!-- card 1-->
-                <div class="card">
-                    <img src="https://covers.openlibrary.org/b/id/${livro.cover_i}.jpg" class="card-img-top" alt="${livro.title}">
-                        <h5 class="card-title">${livro.title}</h5>
-                        <p class="card-text">${livro.subtitle}</p>
-                        <p class="card-text">${livro.author_name}</p>
-                    </div>
+            return `
+            <div class="col col-2 py-5">
+               <!-- card -->
+                <div class="card h-100">
+                    <img 
+                        src="https://covers.openlibrary.org/b/id/${livro.cover_i}.jpg" 
+                        class="card-img-top" 
+                        alt="${livro.title}"
+                        style="max-height: 200px; object-fit: cover;">
+
+                    <h5 class="card-title">${titulo}</h5>
+                    <p class="card-text">${livro.subtitle}</p>
+                    <p class="card-text">${livro.author_name}</p>
                 </div>
             </div>
-            `
-        ).join('');
+        `}).join('');
 
         conteudo.innerHTML = 
         `
